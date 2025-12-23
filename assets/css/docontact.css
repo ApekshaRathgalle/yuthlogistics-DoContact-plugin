@@ -1,0 +1,335 @@
+/* ============================================
+   DoContact Form Styles - Modern & Advanced
+   ============================================ */
+
+/* CSS Custom Properties for easy theming */
+:root {
+    --docontact-primary: #ff5757;
+    --docontact-primary-dark: #e64444;
+    --docontact-primary-light: #ff7a7a;
+    --docontact-success: #57ff81;
+    --docontact-error: #ff5757;
+    --docontact-text: #000000;
+    --docontact-text-light: #6b7280;
+    --docontact-border: #e5e7eb;
+    --docontact-bg: #ffffff;
+    --docontact-bg-input: #ffffff;
+    --docontact-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --docontact-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --docontact-radius: 8px;
+    --docontact-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container & Form Base */
+.docontact-form-wrapper {
+    max-width: 600px !important;
+    margin: 2rem auto !important;
+    padding: 2rem !important;
+    background: transparent !important;
+    border-radius: var(--docontact-radius) !important;
+    box-shadow: none !important;
+}
+
+.docontact-form-wrapper form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Form Groups */
+.docontact-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+}
+
+/* Labels */
+.docontact-form-wrapper label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #000000;
+    letter-spacing: 0.025em;
+    transition: var(--docontact-transition);
+}
+
+/* Input Fields Base Styles */
+.docontact-form-wrapper input[type="text"],
+.docontact-form-wrapper input[type="email"],
+.docontact-form-wrapper select,
+.docontact-form-wrapper textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #000000;
+    background-color: var(--docontact-bg-input);
+    border: 2px solid var(--docontact-border);
+    border-radius: var(--docontact-radius);
+    transition: var(--docontact-transition);
+    outline: none;
+    font-family: inherit;
+}
+
+/* Focus States with Modern Ring Effect */
+.docontact-form-wrapper input[type="text"]:focus,
+.docontact-form-wrapper input[type="email"]:focus,
+.docontact-form-wrapper select:focus,
+.docontact-form-wrapper textarea:focus {
+    background-color: var(--docontact-bg);
+    border-color: var(--docontact-primary);
+    box-shadow: 0 0 0 3px rgba(255, 87, 87, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Hover States */
+.docontact-form-wrapper input[type="text"]:hover,
+.docontact-form-wrapper input[type="email"]:hover,
+.docontact-form-wrapper select:hover,
+.docontact-form-wrapper textarea:hover {
+    border-color: var(--docontact-primary-light);
+}
+
+.docontact-form-wrapper input[type="text"]#phone:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #ff5757;
+}
+
+.docontact-form-wrapper input[type="text"]#phone:valid:not(:placeholder-shown) {
+    border-color: #ff5757;
+}
+
+.wp-list-table tfoot {
+    display: none;
+}
+
+/* Textarea Specific */
+.docontact-form-wrapper textarea {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Select Dropdown */
+.docontact-form-wrapper select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 3rem;
+    cursor: pointer;
+}
+
+/* Submit Button */
+.docontact-form-wrapper button[type="submit"] {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--docontact-primary) 0%, var(--docontact-primary-dark) 100%);
+    border: none;
+    border-radius: var(--docontact-radius);
+    cursor: pointer;
+    transition: var(--docontact-transition);
+    box-shadow: var(--docontact-shadow);
+    letter-spacing: 0.025em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Hover Effect */
+.docontact-form-wrapper button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--docontact-shadow-lg);
+}
+
+.docontact-form-wrapper button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Button Ripple Effect */
+.docontact-form-wrapper button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.docontact-form-wrapper button[type="submit"]:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Loading State */
+.docontact-form-wrapper button[type="submit"].loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.docontact-form-wrapper button[type="submit"].loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: docontact-spinner 0.6s linear infinite;
+}
+
+@keyframes docontact-spinner {
+    to { transform: rotate(360deg); }
+}
+
+/* Response Messages */
+.docontact-response {
+    margin-top: 1rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--docontact-radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: var(--docontact-transition);
+}
+
+.docontact-response.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.docontact-response.success {
+    background-color: rgba(0, 0, 0, 0.1);
+    color: #000000;
+    border-left: 4px solid #57ff57;
+
+}
+
+.docontact-response.error {
+    background-color: rgba(255, 87, 87, 0.1);
+    color: #ff5757;
+    border-left: 4px solid #ff5757;
+}
+
+/* Required Field Indicator */
+.docontact-form-wrapper label.required::after {
+    content: ' *';
+    color: var(--docontact-error);
+}
+
+/* Invalid Input States */
+.docontact-form-wrapper input:invalid:not(:focus):not(:placeholder-shown),
+.docontact-form-wrapper select:invalid:not(:focus),
+.docontact-form-wrapper textarea:invalid:not(:focus):not(:placeholder-shown) {
+    border-color: #ff5757;
+}
+
+/* Valid Input States */
+.docontact-form-wrapper input:valid:not(:focus):not(:placeholder-shown),
+.docontact-form-wrapper textarea:valid:not(:focus):not(:placeholder-shown) {
+    border-color: #ff5757;
+}
+
+/* Floating Label Effect (Optional Enhancement) */
+.docontact-floating-label {
+    position: relative;
+    margin-top: 1rem;
+}
+
+.docontact-floating-label input,
+.docontact-floating-label textarea {
+    padding-top: 1.25rem;
+    padding-bottom: 0.5rem;
+}
+
+.docontact-floating-label label {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    pointer-events: none;
+    transition: var(--docontact-transition);
+}
+
+.docontact-floating-label input:focus ~ label,
+.docontact-floating-label input:not(:placeholder-shown) ~ label,
+.docontact-floating-label textarea:focus ~ label,
+.docontact-floating-label textarea:not(:placeholder-shown) ~ label {
+    top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--docontact-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .docontact-form-wrapper {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .docontact-form-wrapper form {
+        gap: 1.25rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --docontact-text: #000000;
+        --docontact-text-light: #000000;
+        --docontact-border: #e5e7eb;
+        --docontact-bg: #ffffff;
+        --docontact-bg-input: #ffffff;
+    }
+    
+    .docontact-form-wrapper label {
+        color: #000000;
+    }
+    
+    .docontact-form-wrapper input[type="text"],
+    .docontact-form-wrapper input[type="email"],
+    .docontact-form-wrapper select,
+    .docontact-form-wrapper textarea {
+        color: #000000;
+    }
+    
+    .docontact-form-wrapper select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    }
+}
+
+/* Print Styles */
+@media print {
+    .docontact-form-wrapper button[type="submit"] {
+        display: none;
+    }
+}
+
+/* Accessibility: High Contrast Mode */
+@media (prefers-contrast: high) {
+    .docontact-form-wrapper input[type="text"],
+    .docontact-form-wrapper input[type="email"],
+    .docontact-form-wrapper select,
+    .docontact-form-wrapper textarea {
+        border-width: 3px;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
